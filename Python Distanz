@@ -1,0 +1,39 @@
+pyhton 
+Distans 
+Program mus vs studo kopirt werden 
+Code 
+Code kann noch probleme machen 
+verbeserungs vor schläge sind erwünscht 
+"""TurtleBot3 Bewegungs- und Hindernischeck (kp2-py).
+
+1) Frage die Bewegungsrichtung ab (vorwärts/rückwärts/links/rechts).
+2) Frage die Entfernung zum Hindernis ab.
+3) Wenn die Entfernung < 0.5 m ist -> Stopp-Meldung.
+4) Sonst gib aus, in welche Richtung sich der TurtleBot3 bewegt.
+"""
+
+SCHWELLE_METER = 0.5
+
+richtung = input("Richtung angeben (vorwärts, rückwärts, links, rechts): ").strip().lower()
+
+distanz_str = input("Geben Sie die Entfernung zum Hindernis in Metern ein: ")
+
+try:
+    distanz = float(distanz_str.replace(",", "."))
+except ValueError:
+    print("Ungültige Eingabe. Bitte eine Zahl (z.B. 0.5) eingeben.")
+    raise SystemExit(1)
+
+if distanz < SCHWELLE_METER:
+    print("Hindernis erkannt! Der TurtleBot3 stoppt.")
+else:
+    if richtung == "vorwärts":
+        print("Kein Hindernis erkannt. Der TurtleBot3 bewegt sich vorwärts.")
+    elif richtung == "rückwärts":
+        print("Kein Hindernis erkannt. Der TurtleBot3 bewegt sich rückwärts.")
+    elif richtung == "links":
+        print("Kein Hindernis erkannt. Der TurtleBot3 dreht nach links und fährt weiter.")
+    elif richtung == "rechts":
+        print("Kein Hindernis erkannt. Der TurtleBot3 dreht nach rechts und fährt weiter.")
+    else:
+        print("Ungültige Richtung. Bitte 'vorwärts', 'rückwärts', 'links' oder 'rechts' eingeben.")
